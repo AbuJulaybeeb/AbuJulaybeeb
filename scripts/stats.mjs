@@ -1,6 +1,7 @@
-// Draws the GitHub stats and open source cards in dist/ from live data. The workflow runs this twice a day.
+// Draws the GitHub stats, streak, achievements and open source cards in dist/ from live data. The workflow runs this twice a day.
 // By hand: GITHUB_TOKEN=$(gh auth token) node scripts/stats.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
+import { achievementsCard, readHistory, streakCard } from "./achievements.mjs";
 import { c, esc, icon, monoWidth, panel, svg, wrap } from "./theme.mjs";
 
 const user = process.env.GITHUB_REPOSITORY_OWNER || "AbuJulaybeeb";
@@ -18,23 +19,26 @@ const query = `query($user:String!,$merged:String!){
     repositories(ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,first:100){
       nodes{languages(first:10,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}
     }
-    contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
+    repositoriesContributedTo(contributionTypes:[COMMIT,PULL_REQUEST],includeUserRepositories:false,privacy:PUBLIC){totalCount}
+    contributionsCollection{contributionYears contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
   }
   search(type:ISSUE,query:$merged){issueCount}
   ${openSource.map(([repo], i) => `repo${i}:${mergedIn(repo)}`).join("\n  ")}
 }`;
 
-const response = await fetch("https://api.github.com/graphql", {
-  method: "POST",
-  headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "content-type": "application/json" },
-  body: JSON.stringify({
-    query,
-    variables: { user, merged: `author:${user} type:pr is:merged is:public` },
-  }),
-});
-const { data, errors, message } = await response.json();
-// Stop here on any error, so the last good pictures stay published.
-if (!response.ok || errors) throw new Error(JSON.stringify(errors ?? message));
+async function ask(query, variables) {
+  const response = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "content-type": "application/json" },
+    body: JSON.stringify({ query, variables }),
+  });
+  const { data, errors, message } = await response.json();
+  // Stop here on any error, so the last good pictures stay published.
+  if (!response.ok || errors) throw new Error(JSON.stringify(errors ?? message));
+  return data;
+}
+
+const data = await ask(query, { user, merged: `author:${user} type:pr is:merged is:public` });
 
 const calendar = data.user.contributionsCollection.contributionCalendar;
 const weeks = calendar.weeks.map(({ contributionDays }) => ({
@@ -42,19 +46,13 @@ const weeks = calendar.weeks.map(({ contributionDays }) => ({
   count: contributionDays.reduce((sum, day) => sum + day.contributionCount, 0),
 }));
 const days = calendar.weeks.flatMap((week) => week.contributionDays);
-let run = 0;
-let longest = 0;
-for (const day of days) {
-  run = day.contributionCount ? run + 1 : 0;
-  longest = Math.max(longest, run);
-}
 
 const number = (value) => value.toLocaleString("en-US");
 const figures = [
   [number(data.search.issueCount), "pull requests merged"],
   [number(calendar.totalContributions), "contributions in a year"],
   [number(days.filter((day) => day.contributionCount).length), "active days in a year"],
-  [`${longest} days`, "longest streak in a year"],
+  [number(Math.max(...weeks.map((week) => week.count))), "in the busiest week"],
 ];
 
 const sizes = {};
@@ -129,6 +127,33 @@ mkdirSync("dist", { recursive: true });
 writeFileSync("dist/stats.svg", draw({ width: 1000, pad: 36, columns: 4, figure: 44, label: 16, chart: 120, monthEvery: 1 }));
 writeFileSync("dist/stats-mobile.svg", draw({ width: 600, pad: 36, columns: 2, figure: 58, label: 22, chart: 150, monthEvery: 2 }));
 
+/* Streak and achievements, from every year on GitHub */
+
+const years = data.user.contributionsCollection.contributionYears;
+const past = await ask(
+  `query($user:String!){user(login:$user){${years
+    .map((year) => `y${year}:contributionsCollection(from:"${year}-01-01T00:00:00Z",to:"${year}-12-31T23:59:59Z"){contributionCalendar{weeks{contributionDays{date contributionCount}}}}`)
+    .join("\n")}}}`,
+  { user },
+);
+const history = readHistory(
+  Object.values(past.user).flatMap((year) =>
+    year.contributionCalendar.weeks.flatMap((week) =>
+      week.contributionDays.map((day) => ({ date: day.date, count: day.contributionCount })),
+    ),
+  ),
+  new Date().toISOString().slice(0, 10),
+);
+const totals = {
+  merged: data.search.issueCount,
+  projects: data.user.repositoriesContributedTo.totalCount,
+};
+for (const mobile of [false, true]) {
+  const end = mobile ? "-mobile.svg" : ".svg";
+  writeFileSync(`dist/streak${end}`, streakCard(history, mobile));
+  writeFileSync(`dist/achievements${end}`, achievementsCard(history, totals, mobile));
+}
+
 /* Open source cards */
 
 openSource.forEach(([repo, work], i) => {
@@ -159,3 +184,4 @@ ${icon("merge", 30, height - 56, 26)}<text class="m neon" x="68" y="${height - 3
   }));
 });
 console.log(figures.map((figure) => figure.join(" ")).join("\n"));
+console.log(`streak ${history.current.length}, longest ${history.longest.length} (${history.longest.from} to ${history.longest.to})`);

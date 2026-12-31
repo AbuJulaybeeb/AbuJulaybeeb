@@ -101,12 +101,25 @@ I founded [StormSale](https://github.com/StormSale/StormSale), lead the platform
   <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/tools.svg" width="100%" alt="Backend: Node.js, Express, REST APIs, Docker, PHP, Laravel, Python. Smart contracts: Soroban, Rust, Solidity, Clarity, Ethers.js, Viem. Frontend: TypeScript, React, Next.js, Tailwind CSS, Vite. Databases: PostgreSQL, Prisma, Redis, AWS RDS, Neon, Supabase, Firebase. Hosting: Hostinger, VPS, Linux, Nginx, Vercel, Fly.io, GitHub Actions. File storage: AWS S3, Cloudflare R2, Backblaze B2. Sign-in and payments: Clerk, Better Auth, Stripe, Dodo Payments. Everything else: PostHog, MailHive, Figma." />
 </picture>
 
+## Achievements
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/streak-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/streak.svg" width="100%" alt="Contribution streak: current streak, longest streak and the last 14 days, updated twice a day" />
+  </picture>
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/achievements-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/achievements.svg" width="100%" alt="Achievements: pull requests merged, contributions, projects contributed to, longest streak, active days and busiest day, each with progress to the next milestone" />
+  </picture>
+</p>
+
 ## On GitHub
 
 <p>
 <picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/stats-mobile.svg" />
-  <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/stats.svg" width="100%" alt="Merged pull requests, contributions, active days, longest streak and languages, updated twice a day" />
+  <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/stats.svg" width="100%" alt="Merged pull requests, contributions, active days, busiest week and languages, updated twice a day" />
 </picture>
 </p>
 
