@@ -1,9 +1,18 @@
-// Draws the GitHub stats in dist/ from live data. The workflow runs this twice a day.
+// Draws the GitHub stats and open source cards in dist/ from live data. The workflow runs this twice a day.
 // By hand: GITHUB_TOKEN=$(gh auth token) node scripts/stats.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
-import { c, panel, svg } from "./theme.mjs";
+import { c, esc, icon, monoWidth, panel, svg, wrap } from "./theme.mjs";
 
 const user = process.env.GITHUB_REPOSITORY_OWNER || "AbuJulaybeeb";
+const openSource = [
+  ["accensa/x402-facilitator-stellar", "Durable settlement store, multi-signer pool, graceful shutdown"],
+  ["Sorokit/core", "Batch account fetching, memo validation, fee caching by network load"],
+  ["Tollcraft/soroban-cost-linter", "Test contracts for new lints, a benchmark gate in CI"],
+  ["Savitura/crowdpay", "Escrow security, fee rules, recurring payouts"],
+  ["sublime247/mobile-money", "Reconciliation CLI, TypeScript and Python SDKs, dispute workflow"],
+];
+const mergedIn = (repo) =>
+  `search(type:ISSUE,query:"repo:${repo} author:${user} type:pr is:merged"){issueCount}`;
 const query = `query($user:String!,$merged:String!){
   user(login:$user){
     repositories(ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC,first:100){
@@ -12,6 +21,7 @@ const query = `query($user:String!,$merged:String!){
     contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
   }
   search(type:ISSUE,query:$merged){issueCount}
+  ${openSource.map(([repo], i) => `repo${i}:${mergedIn(repo)}`).join("\n  ")}
 }`;
 
 const response = await fetch("https://api.github.com/graphql", {
@@ -118,4 +128,34 @@ function draw({ width, pad, columns, figure, label, chart, monthEvery }) {
 mkdirSync("dist", { recursive: true });
 writeFileSync("dist/stats.svg", draw({ width: 1000, pad: 36, columns: 4, figure: 44, label: 16, chart: 120, monthEvery: 1 }));
 writeFileSync("dist/stats-mobile.svg", draw({ width: 600, pad: 36, columns: 2, figure: 58, label: 22, chart: 150, monthEvery: 2 }));
+
+/* Open source cards */
+
+openSource.forEach(([repo, work], i) => {
+  const count = `${data[`repo${i}`].issueCount} merged`;
+  const file = `dist/repo-${repo.split("/")[1]}`;
+  const title = `${repo}: ${work}. ${count}`;
+  const badge = (x, y, size) => {
+    const width = monoWidth(count, size) + size * 1.6;
+    return `<rect x="${x - width}" y="${y}" width="${width}" height="${size * 2.1}" rx="${size * 0.65}" fill="${c.neon}" fill-opacity=".12" stroke="${c.neon}" stroke-opacity=".35"/><text class="m neon" x="${x - width / 2}" y="${y + size * 1.4}" font-size="${size}" text-anchor="middle">${count}</text>`;
+  };
+  const [owner, name] = repo.split("/");
+  const heading = `<tspan class="muted">${owner}/</tspan><tspan font-weight="600">${name}</tspan>`;
+
+  writeFileSync(`${file}.svg`, svg({
+    width: 1000, height: 92, title,
+    body: `${panel(1000, 92)}<circle cx="54" cy="46" r="22" fill="${c.raised}" stroke="${c.border}"/>${icon("merge", 43.5, 35.5, 21)}
+<text class="m" x="94" y="41" font-size="17">${heading}</text><text class="muted" x="94" y="66" font-size="15.5">${esc(work)}</text>
+${badge(924, 31, 14)}${icon("arrow", 942, 35, 22, c.muted)}`,
+  }));
+
+  const lines = wrap(work, 44);
+  const height = 128 + lines.length * 33;
+  writeFileSync(`${file}-mobile.svg`, svg({
+    width: 600, height, title,
+    body: `${panel(600, height)}<text class="m" x="30" y="50" font-size="24">${heading}</text>
+${lines.map((line, n) => `<text class="muted" x="30" y="${88 + n * 33}" font-size="24">${esc(line)}</text>`).join("")}
+${icon("merge", 30, height - 56, 26)}<text class="m neon" x="68" y="${height - 35}" font-size="22">${count}</text>${icon("arrow", 540, height - 58, 30, c.muted)}`,
+  }));
+});
 console.log(figures.map((figure) => figure.join(" ")).join("\n"));
