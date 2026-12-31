@@ -1,124 +1,83 @@
-<div align="center">
+<p>
+<a href="https://my-portfolio-u1vz.vercel.app">
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/banner-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/banner.svg" width="100%" alt="Jibril Raji Qasim builds backends, web platforms and smart contracts. Full-stack developer, Web3 developer and technical lead in Nigeria, working remotely." />
+  </picture>
+</a>
+</p>
 
-<!-- HEADER BANNER -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF4B2B,100:FF416C&height=200&section=header&text=Jibril%20Raji%20Qasim&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Product%20Designer%20and%20Full-Stack%20Engineer&descAlignY=58&descSize=20" width="100%" />
+<p>
+  <a href="https://my-portfolio-u1vz.vercel.app"><img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/button-portfolio.svg" height="44" alt="See my portfolio" /></a>
+  <a href="mailto:abujulaybeeb08@gmail.com"><img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/button-email.svg" height="44" alt="Email me" /></a>
+  <a href="https://www.linkedin.com/in/jibril-raji-qasim-076850458"><img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/button-linkedin.svg" height="44" alt="LinkedIn" /></a>
+  <a href="https://x.com/AJDEV01"><img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/button-x.svg" height="44" alt="X" /></a>
+</p>
 
-<!-- TYPING SVG -->
+I founded [StormSale](https://github.com/StormSale/StormSale), lead the platform work at [Northdemy](https://northdemy.com), and design products as well as build them. I'm open to contract and full-time roles as a [full-stack developer](https://my-portfolio-u1vz.vercel.app/hire/full-stack-developer), [backend developer](https://my-portfolio-u1vz.vercel.app/hire/backend-developer), [Web3 developer](https://my-portfolio-u1vz.vercel.app/hire/web3-developer) or [technical project manager](https://my-portfolio-u1vz.vercel.app/hire/technical-project-manager).
+
+## Selected work
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://thezango.com"><img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/work-thezango.webp" width="100%" alt="The Zango home page" /></a>
+      <br /><a href="https://thezango.com"><b>The Zango</b></a>
+      <br />News from Northern Nigeria and the Sahel. Writers draft offline, editors publish from their own dashboard.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://vera-os-nine.vercel.app"><img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/work-veraos.webp" width="100%" alt="VeraOS home page" /></a>
+      <br /><a href="https://vera-os-nine.vercel.app"><b>VeraOS</b></a> (<a href="https://github.com/Vera-Protocal/VeraOS">code</a>)
+      <br />Checks whether an AI agent really finished its task, and records the evidence on-chain.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://stormsale-one.vercel.app"><img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/work-stormsale.webp" width="100%" alt="StormSale home page" /></a>
+      <br /><a href="https://stormsale-one.vercel.app"><b>StormSale</b></a> (<a href="https://github.com/StormSale/StormSale">code</a>)
+      <br />Affiliate commissions, prize splits and team payouts, held and released by smart contracts.
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://northdemy.com"><img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/work-northdemy.webp" width="100%" alt="Northdemy home page" /></a>
+      <br /><a href="https://northdemy.com"><b>Northdemy</b></a>
+      <br />Website and student platform for a technology and creative centre in Dutse, Jigawa.
+    </td>
+  </tr>
+</table>
+
+Also: [Sico Lines](https://sicolines.com), [360 Radio & TV](https://360radiotv.com), [Fixeroni](https://fixeroni-page.netlify.app/), [ZyraDex](https://github.com/Pi-Defi-world/Zyradex-frontend) and [MediFlow](https://github.com/Sardaunatechworks/MediFlow).
+
+## Open source
+
+| Project | What I worked on |
+| --- | --- |
+| [accensa/x402-facilitator-stellar](https://github.com/accensa/x402-facilitator-stellar/pulls?q=is%3Apr+is%3Amerged+author%3AAbuJulaybeeb) | Durable settlement store, multi-signer pool, graceful shutdown |
+| [Sorokit/core](https://github.com/Sorokit/core/pulls?q=is%3Apr+is%3Amerged+author%3AAbuJulaybeeb) | Batch account fetching, memo validation, fee caching by network load |
+| [Tollcraft/soroban-cost-linter](https://github.com/Tollcraft/soroban-cost-linter/pulls?q=is%3Apr+is%3Amerged+author%3AAbuJulaybeeb) | Test contracts for new lints, a benchmark gate in CI |
+| [Savitura/crowdpay](https://github.com/Savitura/crowdpay/pulls?q=is%3Apr+is%3Amerged+author%3AAbuJulaybeeb) | Escrow security, fee rules, recurring payouts |
+| [sublime247/mobile-money](https://github.com/sublime247/mobile-money/pulls?q=is%3Apr+is%3Amerged+author%3AAbuJulaybeeb) | Reconciliation CLI, TypeScript and Python SDKs, dispute workflow |
+
+[See every merged pull request](https://github.com/search?q=author%3AAbuJulaybeeb+type%3Apr+is%3Amerged&type=pullrequests)
+
+## Tools I use
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=600&color=FF4B2B&center=true&vCenter=true&width=600&lines=Founder+%40+StormSale+%F0%9F%9A%80;Product+Designer+%E2%9C%A8;Senior+Full-Stack+Engineer+%F0%9F%92%BB;Crafting+elegant+digital+experiences" />
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=600&color=FF416C&center=true&vCenter=true&width=600&lines=Founder+%40+StormSale+%F0%9F%9A%80;Product+Designer+%E2%9C%A8;Senior+Full-Stack+Engineer+%F0%9F%92%BB;Crafting+elegant+digital+experiences" />
-  <img alt="Typing SVG" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=600&color=FF4B2B&center=true&vCenter=true&width=600&lines=Founder+%40+StormSale+%F0%9F%9A%80;Product+Designer+%E2%9C%A8;Senior+Full-Stack+Engineer+%F0%9F%92%BB;Crafting+elegant+digital+experiences" />
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/skills-mobile.svg" />
+  <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/main/assets/skills.svg" width="100%" alt="Backend: Node.js, Express, REST APIs, Docker, PHP, Laravel, Python. Smart contracts: Soroban, Rust, Solidity, Clarity, Ethers.js, Viem. Frontend: TypeScript, React, Next.js, Tailwind CSS, Vite. Databases: PostgreSQL, Prisma, Redis, AWS RDS, Neon, Supabase, Firebase. Hosting: Hostinger, VPS, Linux, Nginx, Vercel, Fly.io, GitHub Actions. File storage: AWS S3, Cloudflare R2, Backblaze B2. Sign-in and payments: Clerk, Better Auth, Stripe, Dodo Payments. Everything else: PostHog, MailHive, Figma." />
 </picture>
 
-<br/>
+## On GitHub
 
-<img src="https://komarev.com/ghpvc/?username=AbuJulaybeeb&label=PROFILE+VIEWS&color=FF4B2B&style=flat-square" alt="Profile Views" />
-
-</div>
-
----
-
-## `> whoami`
-
-```typescript
-const designer = {
-  name:       "Jibril Raji Qasim",
-  role:       "Founder @ StormSale | Product Designer & Full-Stack Developer",
-  location:   "Nigeria",
-  mission:    "Building Scalable robust systems",
-  editor:     ["VS Code", "Figma", "Antigravity"],
-  currentFocus: [
-    "Designing seamless user experiences",
-    "Architecting scalable full-stack applications",
-    "Shipping products that matter",
-  ],
-  funFact:    "Clean code and secured system lover 🎨💻",
-};
-```
-
----
-
-## `> tech --stack`
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=react,nextjs,ts,express,bash,docker,aws,tailwindcss,nodejs,hostinger,postgresql,firebase,js,py,rust,vite,solidity,git,linux,php,laravel,css,html,code&theme=dark&perline=8" alt="tech stack" />
-
-</div>
-
----
-
-## `> git stats --user=AbuJulaybeeb`
-
-<div align="center">
-
-![Followers](https://img.shields.io/github/followers/AbuJulaybeeb?style=for-the-badge&color=FF4B2B&labelColor=0D1117&logo=github&label=Followers)
-![Stars](https://img.shields.io/github/stars/AbuJulaybeeb?style=for-the-badge&color=FF416C&labelColor=0D1117&logo=github&label=Total%20Stars)
-![Repos](https://img.shields.io/badge/dynamic/json?url=https://api.github.com/users/AbuJulaybeeb&query=public_repos&style=for-the-badge&color=FF4B2B&labelColor=0D1117&logo=github&label=Repos)
-
-</div>
-
-<div align="center">
-
-  <img src="https://github-readme-stats-one.vercel.app/api?username=AbuJulaybeeb&show_icons=true&theme=dracula&hide_border=true&include_all_commits=true&count_private=true&t=1786039466503" alt="github stats" width="48%" />
-  <img src="https://github-readme-stats-one.vercel.app/api/top-langs/?username=AbuJulaybeeb&layout=compact&theme=dracula&hide_border=true&langs_count=6&t=1786039466503" alt="top languages" width="48%" />
-</div>
-
-<div align="center">
-
-<!-- Streak Stats -->
-<img src="https://streak-stats.demolab.com?user=AbuJulaybeeb&hide_border=true&background=0D1117&ring=FF4B2B&fire=FF4B2B&currStreakLabel=FF4B2B&sideLabels=ffffff&dates=888888&sideNums=ffffff&currStreakNum=FF4B2B" alt="GitHub Streak" />
-
-</div>
-
----
-
-## `> trophy --display`
-
-<div align="center">
-
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-trophy.vercel.app/?username=AbuJulaybeeb&theme=darkhub&no-frame=true&column=4&margin-w=12&margin-h=12&no-bg=true" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-trophy.vercel.app/?username=AbuJulaybeeb&theme=flat&no-frame=true&column=4&margin-w=12&margin-h=12" />
-  <img src="https://github-profile-trophy.vercel.app/?username=AbuJulaybeeb&theme=darkhub&no-frame=true&column=4&margin-w=12&margin-h=12&no-bg=true" alt="GitHub Trophies" />
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/stats-mobile.svg" />
+  <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/stats.svg" width="100%" alt="Merged pull requests, contributions, active days, longest streak and languages, updated twice a day" />
 </picture>
+</p>
 
-</div>
-
----
-
-## `> contributions --snake`
-
-<div align="center">
-
+<p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/github-contribution-grid-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/github-contribution-grid-snake.svg" />
-  <img alt="GitHub contribution snake animation" src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/github-contribution-grid-snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/AbuJulaybeeb/AbuJulaybeeb/output/github-contribution-grid-snake-dark.svg" width="100%" alt="A snake eating the squares of my contribution graph" />
 </picture>
-
-</div>
-
----
-
-## `> activity --graph`
-
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=AbuJulaybeeb&bg_color=0D1117&color=FF4B2B&line=FF4B2B&point=ffffff&area=true&area_color=FF4B2B&hide_border=true" />
-  <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=AbuJulaybeeb&bg_color=ffffff&color=FF416C&line=FF416C&point=FF416C&area=true&area_color=FF416C&hide_border=true" />
-  <img alt="Activity Graph" src="https://github-readme-activity-graph.vercel.app/graph?username=AbuJulaybeeb&bg_color=0D1117&color=FF4B2B&line=FF4B2B&point=ffffff&area=true&area_color=FF4B2B&hide_border=true" width="100%" />
-</picture>
-
-</div>
-
----
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FF416C,100:FF4B2B&height=120&section=footer&animation=fadeIn" width="100%" />
-
-<sub>Designed meticulously by Jibril Raji Qasim · Generated with <a href="https://github.com/Xclusive09/gh-profile">gh-profile</a></sub>
-
-</div>
+</p>

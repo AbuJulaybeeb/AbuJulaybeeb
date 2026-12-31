@@ -15,13 +15,19 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       
+      # Before the snake: that step creates dist as root, and this one could not write to it.
+      - name: Draw the stats card
+        run: node scripts/stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Generate GitHub Contribution Grid Snake
         uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+            dist/github-contribution-grid-snake.svg?color_snake=#0b0f0b&color_dots=#e7ece6,#b6e3a8,#74c45c,#3c9a24,#1f6b0d
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#f1f5f0&color_dots=#131913,#17460c,#1f7a0e,#2bbd10,#39ff14
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
